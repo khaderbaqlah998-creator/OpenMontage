@@ -26,6 +26,7 @@ from lib.survival import (
     digest,
     speech,
 )
+from lib.survival_references import VIEWS, references, install_gallery, GALLERY, ARCHIVE
 from schemas.artifacts import validate_artifact
 
 
@@ -220,12 +221,25 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="cmd", required=True)
     sub.add_parser("install").add_argument("archive")
+    refs = sub.add_parser(
+        "references", help="Prepare offline image inputs or inspect the cast"
+    )
+    refs.add_argument("view", choices=sorted(VIEWS))
+    refs.add_argument("description", nargs="?")
+    sub.add_parser("install-references", help="Refresh the private visual gallery")
     start = sub.add_parser("init")
     start.add_argument("name")
     start.add_argument("title")
     for cmd in ("preview", "render", "watch", "voice"):
         sub.add_parser(cmd).add_argument("name")
     a = cli.parse_args()
+    if a.cmd == "install-references":
+        install_gallery(ARCHIVE, GALLERY)
+        print("Verified reference gallery:", GALLERY / "index.html")
+        return
+    if a.cmd == "references":
+        print(json.dumps(references(a.view, a.description), indent=2))
+        return
     if a.cmd == "install":
         install(a.archive)
         return

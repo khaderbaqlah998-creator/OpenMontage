@@ -15,6 +15,14 @@ python scripts/survival.py preview rig-check
 
 Open projects/rig-check/renders/preview.mp4. This fixed six-second silent test checks the rig and camera. Remotion may fetch its browser on first use. Set BROWSER_PATH for an existing Chromium binary.
 
+## Private visual references
+
+Keep the original character kit installed. Place survival-references.zip in the repository root and run `python scripts/survival.py install-references`. This verifies the gallery and leaves the existing rig and voice untouched. For every visual task, including existing projects, read [VISUAL_STYLE.md](VISUAL_STYLE.md) and use its reference selection before proposing or generating artwork. Example offline command:
+
+~~~bash
+python scripts/survival.py references city "Empty city at rush hour, no cars, a crosswalk and an empty bus shelter on the right"
+~~~
+
 ## Each episode
 
 Tell Codex “Survival channel, 30 seconds. A man wakes in an empty city. Show me the script and shot list before spending credits.” Use a separate slug per episode. The executive producer runs the following once for a fresh project.

@@ -1,6 +1,6 @@
 # Compose Director - Character Animation Pipeline
 
-For projects with survival.json, read the snapshot and channels/survival/README.md first. Use the channel Remotion path in the guide instead of the generic HyperFrames handoff below. Review renders/episode.mp4 and the matching channel-review.json for final delivery. Keep the standard QA checks. Keep normal approval gates.
+For projects with survival.json, read the snapshot and channels/survival/README.md first. Use the channel Remotion path in the guide instead of the generic HyperFrames handoff below. Review renders/episode.mp4 and the matching channel-review.json for final delivery. Keep the standard QA checks. Keep normal approval gates. For Survival visuals, follow channels/survival/VISUAL_STYLE.md and inspect the selected images before planning, generation or review.
 
 ## Goal
 

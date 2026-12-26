@@ -1,6 +1,6 @@
 # Character Design Director - Character Animation Pipeline
 
-For projects with survival.json, read the snapshot and channels/survival/README.md first. Use the seeded design and private cast reference. Skip fresh character generation and alternate doodle engines for this lead. Keep normal approval gates.
+For projects with survival.json, read the snapshot and channels/survival/README.md first. Use the seeded design and private cast reference. Skip fresh character generation and alternate doodle engines for this lead. Keep normal approval gates. For Survival visuals, follow channels/survival/VISUAL_STYLE.md and inspect the selected images before planning, generation or review.
 
 ## Goal
 

@@ -1,6 +1,6 @@
 # Executive Producer - Character Animation Pipeline
 
-For a Survival channel request or an illustrated survival hypothetical with the recurring survivor, read channels/survival/README.md first. Use the character-animation pipeline and its channel init command for a fresh episode. Resume existing survival.json projects with that guide. Respect an explicit different workflow. For Survival, pass the sample rules to every director, including on resume. Respect planning-only requests. Keep sample creation inside the approved proposal flow.
+For a Survival channel request or an illustrated survival hypothetical with the recurring survivor, read channels/survival/README.md first. Use the character-animation pipeline and its channel init command for a fresh episode. Resume existing survival.json projects with that guide. Respect an explicit different workflow. For Survival, pass the sample rules to every director, including on resume. Respect planning-only requests. Keep sample creation inside the approved proposal flow. For Survival visuals, follow channels/survival/VISUAL_STYLE.md and inspect the selected images before planning, generation or review.
 
 ## When To Use
 
