@@ -1,6 +1,6 @@
 # Research Director - Character Animation Pipeline
 
-For projects containing survival.json, read that snapshot and the director instructions in channels/survival/README.md before starting. Apply the channel constraints to this stage and retain normal approval gates.
+For projects with survival.json, read the snapshot and channels/survival/README.md first. Check whether the actual location artwork exists. Distinguish style references from usable scenery and list only missing views. Keep normal approval gates.
 
 ## Goal
 

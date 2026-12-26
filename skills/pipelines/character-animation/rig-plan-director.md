@@ -1,6 +1,6 @@
 # Rig Plan Director - Character Animation Pipeline
 
-For projects containing survival.json, read that snapshot and the director instructions in channels/survival/README.md before starting. Apply the channel constraints to this stage and retain normal approval gates.
+For projects with survival.json, read the snapshot and channels/survival/README.md first. Reuse Survivor.tsx and Expressions.tsx. Map each beat to an existing action and flag any missing pose before promising it. Skip generic rig regeneration. Keep normal approval gates.
 
 ## Goal
 

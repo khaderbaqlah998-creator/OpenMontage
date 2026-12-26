@@ -1,6 +1,6 @@
 # Script Director - Character Animation Pipeline
 
-For projects containing survival.json, read that snapshot and the director instructions in channels/survival/README.md before starting. Apply the channel constraints to this stage and retain normal approval gates.
+For projects with survival.json, read the snapshot and channels/survival/README.md first. Write for one narrator. Separate spoken lines from action and silence. Let the viewer notice a clue before explaining it. Budget for 0.95× delivery. Keep normal approval gates.
 
 ## Goal
 

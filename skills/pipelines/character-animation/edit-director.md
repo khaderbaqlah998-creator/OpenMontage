@@ -1,6 +1,6 @@
 # Edit Director - Character Animation Pipeline
 
-For projects containing survival.json, read that snapshot and the director instructions in channels/survival/README.md before starting. Apply the channel constraints to this stage and retain normal approval gates.
+For projects with survival.json, read the snapshot and channels/survival/README.md first. Check staging.json against the sample timing rules. Give reactions distinct emotions and a readable hold. Match edits to the measured narration and preserve intentional silence. Keep subtitles off. Keep normal approval gates.
 
 ## Goal
 

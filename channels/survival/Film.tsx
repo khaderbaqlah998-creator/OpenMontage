@@ -28,6 +28,22 @@ type Shot = {
   scale?: number;
 };
 
+// Proposal samples can load episode.json directly, outside the Python renderer.
+function checkActing(s: Shot) {
+  if (s.action !== "react" && s.action !== "wake") return;
+  if (s.action === "react" && (!s.initial || !s.emotion || s.initial === s.emotion)) {
+    throw new Error(s.id + ": choose distinct initial and final expressions");
+  }
+  const transition = s.action === "wake" ? 16 : 9;
+  const hold = Math.ceil(data.fps / 2);
+  const start = Math.floor(s.frames * (s.change ?? 0.45));
+  if (!Number.isFinite(start) || start < 0 || s.frames - start < transition + hold) {
+    throw new Error(s.id + ": move the change earlier or extend the shot for a half-second hold");
+  }
+}
+
+(data.shots as Shot[]).forEach(checkActing);
+
 function Scene({ shot: s }: { shot: Shot }) {
   const f = useCurrentFrame();
   const p = f / Math.max(1, s.frames - 1);

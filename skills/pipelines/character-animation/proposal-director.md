@@ -1,6 +1,6 @@
 # Proposal Director - Character Animation Pipeline
 
-For projects containing survival.json, read that snapshot and the director instructions in channels/survival/README.md before starting. Apply the channel constraints to this stage and retain normal approval gates.
+For projects with survival.json, read the snapshot and channels/survival/README.md first. Apply the Survival sample rules before choosing a sample method. Identify the source for the first background and get concept approval before rendering. If the art is missing, present its prompt and wait. Keep normal approval gates.
 
 ## Goal
 

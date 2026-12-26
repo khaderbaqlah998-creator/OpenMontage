@@ -1,6 +1,6 @@
 # Asset Director - Character Animation Pipeline
 
-For projects containing survival.json, read that snapshot and the director instructions in channels/survival/README.md before starting. Apply the channel constraints to this stage and retain normal approval gates.
+For projects with survival.json, read the snapshot and channels/survival/README.md first. Apply the Survival sample rules to every background. Use assets/images for channel plates in place of the generic backgrounds directory. Keep the actor separate. Record provenance and check the artwork against the private references. Keep normal approval gates.
 
 ## Goal
 

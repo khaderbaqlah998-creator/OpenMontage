@@ -25,6 +25,15 @@ python scripts/survival.py init empty-city "Last person on Earth"
 
 Resume the same slug without reinitializing. The project snapshots channel.yaml into survival.json. Pass this guide, that snapshot and the relevant approved artifacts to each director. Use normal OpenMontage preflight, decisions, human approvals and checkpoint writer. Keep unrelated projects unchanged. In a second terminal run python scripts/survival.py watch empty-city to see checkpoint progress. For individual frames follow projects/empty-city/render.log during rendering.
 
+## Survival sample rules
+
+Apply these rules to new and resumed Survival projects, including proposal samples. Keep the existing stages and approvals. A request for planning only ends with drafts. Do not produce a movie, call a provider or mark drafts approved in that case.
+
+- **Choose the artwork first.** Inspect the actual private cabin and backyard references. Reuse a suitable approved location if available. Otherwise propose one clean, illustrated 16:9 background with no lead baked in. Specify the horizon, walking surface, light source, near/middle/far details and one story clue. Use the references for brushwork, soft distance and restrained color. Keep the blue cap readable. For example, an empty avenue could have a chipped curb, an empty glass shelter and distant hazy towers, with the same shelter on screen right in every angle.
+- **When art is missing**, give the user the missing view and a ready-to-use illustration prompt. Wait for supplied art or authorization for the proposed image method. Never silently draw substitute scenery from repeated shapes, blur or noise. Code can animate the rig, props, light and weather. Only use temporary scenery on explicit request and label the result a motion test. It cannot approve the environment.
+- **Test a story beat.** After concept approval, plan 10–15 seconds around one location. Establish the space, let the survivor act, show the clue and hold on the changed expression. Use an insert only when it adds evidence. A zoom alone cannot demonstrate acting. Keep the subject grounded, with a clear contact point or a motivated close crop. For example, allow 2 seconds for the street, 3 for waking, 2 for the signal and 3 for a worried reaction.
+- **Check before showing.** Use the current channel Film.tsx with the existing private rig. For react, set distinct starting and ending emotions. At 30 fps allow 9 frames for the expression transition or 16 for waking, then at least 15 frames to read the result. Use a different shot length or an earlier change if needed. Review the first frame, motion, last pose and cut at normal speed. If only stills are accessible, disclose that motion remains unverified. Record the art source, a specific observation about the background and one about acting. Ask for sample approval separately from any spending decision.
+
 ## Director instructions
 
 All paths below are relative to projects/<slug> unless stated otherwise.
