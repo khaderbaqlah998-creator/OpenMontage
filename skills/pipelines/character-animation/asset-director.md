@@ -4,6 +4,8 @@ For projects with survival.json, read the snapshot and channels/survival/README.
 
 Survival only. For approved new backgrounds use the built-in Codex image tool with the selected files as inputs. Follow the channel README for the shell workflow. Never fall back to separately billed API calls. Verify both native dimensions at maximum zoom. Use the establishing image to guide dedicated inserts. Do not upscale a soft crop.
 
+For Survival narration, follow the standard Voice Performance Director and tts_selector workflow described in the channel README. The saved ElevenLabs voice is optional.
+
 ## Goal
 
 Produce `asset_manifest` with character parts, backgrounds, props, audio, music,

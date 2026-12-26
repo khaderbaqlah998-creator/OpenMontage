@@ -43,11 +43,48 @@ def test_missing_plate_and_timing():
         channel.check_plan(scene, channel.profile())
 
 
-def test_voice(monkeypatch):
-    monkeypatch.setenv("SURVIVAL_VOICE_ID", "test")
-    assert channel.speech("Hello") == dict(
-        text="Hello", voice_id="test", model_id="eleven_multilingual_v2", speed=0.95
-    )
+def test_optional_voice_preference(monkeypatch, tmp_path):
+    monkeypatch.setattr(channel, "PRIVATE", tmp_path)
+    monkeypatch.delenv("SURVIVAL_VOICE_ID", raising=False)
+    assert channel.profile()["voice"] == {"voice_id_env": "SURVIVAL_VOICE_ID"}
+    assert channel.preferred_elevenlabs_voice() is None
+    (tmp_path / "voice-id.txt").write_text("saved\n")
+    assert channel.preferred_elevenlabs_voice() == "saved"
+    monkeypatch.setenv("SURVIVAL_VOICE_ID", "override")
+    assert channel.preferred_elevenlabs_voice() == "override"
+    assert channel.preferred_elevenlabs_voice({"voice": {}}) is None
+
+
+def test_script_direction_stays_with_native_pipeline(folder):
+    cfg = channel.profile()
+    cfg["voice"].update(speed=0.95, sentence_gap_seconds=0.45)
+    (folder / "survival.json").write_text(json.dumps(cfg))
+    script = {
+        "version": "1.0",
+        "title": "Crossing",
+        "total_duration_seconds": 6,
+        "voice_performance": {"pacing_profile": "cinematic"},
+        "sections": [
+            {
+                "id": "a",
+                "text": "Green.",
+                "start_seconds": 0,
+                "end_seconds": 1,
+                "delivery_cues": {"pace": "brisk", "pause_after_seconds": 2},
+            },
+            {
+                "id": "b",
+                "text": "Nobody moved.",
+                "start_seconds": 3,
+                "end_seconds": 6,
+                "delivery_cues": {"pace": "slow", "provider_text": "Nobody... moved."},
+            },
+        ],
+    }
+    original = json.dumps(script)
+    validate_artifact("script", script)
+    channel.check_stage(folder, "script", {"script": script}, "completed")
+    assert json.dumps(script) == original
 
 
 def test_missing_kit(tmp_path):

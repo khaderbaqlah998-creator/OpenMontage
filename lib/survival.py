@@ -44,14 +44,16 @@ def verify_pack(folder=PRIVATE):
         )
 
 
-def speech(text, cfg=None):
-    """Produce inputs for elevenlabs_tts. Never send a request here."""
-    v = (cfg or profile())["voice"]
-    voice = os.environ.get(v["voice_id_env"])
-    if not voice and (PRIVATE / "voice-id.txt").is_file():
-        voice = (PRIVATE / "voice-id.txt").read_text().strip()
-    require(voice and text.strip(), "assets", "provide private voice ID and text")
-    return dict(text=text, voice_id=voice, model_id=v["model_id"], speed=v["speed"])
+def preferred_elevenlabs_voice(cfg=None):
+    """Optional identity for the native director. Ignore old snapshot pacing."""
+    key = (cfg or profile()).get("voice", {}).get("voice_id_env")
+    if not key:
+        return None
+    voice = os.environ.get(key, "").strip()
+    path = PRIVATE / "voice-id.txt"
+    if not voice and path.is_file():
+        voice = path.read_text(encoding="utf-8").strip()
+    return voice or None
 
 
 def check_timing(rows, stage, fps):
@@ -123,25 +125,6 @@ def check_stage(folder, stage, data, status):
             stage,
             "use the channel character pipeline with Remotion",
         )
-    elif stage == "script":
-        script = data["script"]
-        sections = script["sections"]
-        require(
-            bool(sections) and all(s["text"].strip() for s in sections),
-            stage,
-            "write the narration before approval",
-        )
-        last = 0
-        for s in sections:
-            require(
-                last
-                <= s["start_seconds"]
-                < s["end_seconds"]
-                <= script["total_duration_seconds"],
-                stage,
-                "check narration order and pauses",
-            )
-            last = s["end_seconds"]
     elif stage == "character_design":
         verify_pack()
         cast = data.get("character_design", {}).get("characters", [])

@@ -24,7 +24,6 @@ from lib.survival import (
     shots,
     require,
     digest,
-    speech,
 )
 from lib.survival_references import VIEWS, references, install_gallery, GALLERY, ARCHIVE
 from lib.survival_zoom import check_plates
@@ -43,7 +42,10 @@ def note(folder, text):
 
 def install(archive):
     with tempfile.TemporaryDirectory(dir=ROOT) as tmp, zipfile.ZipFile(archive) as z:
-        for name in [*read(HOME / "assets.json"), "voice-id.txt"]:
+        names = list(read(HOME / "assets.json"))
+        if "voice-id.txt" in z.namelist():
+            names.append("voice-id.txt")
+        for name in names:
             info = z.getinfo(name)
             require(info.file_size < 10000000, "assets", "invalid kit")
             (Path(tmp) / name).write_bytes(z.read(info))
@@ -245,7 +247,7 @@ def main():
     start = sub.add_parser("init")
     start.add_argument("name")
     start.add_argument("title")
-    for cmd in ("preview", "render", "watch", "voice"):
+    for cmd in ("preview", "render", "watch"):
         sub.add_parser(cmd).add_argument("name")
     a = cli.parse_args()
     if a.cmd == "install-references":
@@ -291,22 +293,6 @@ def main():
         return
     if a.cmd == "watch":
         subprocess.run(["tail", "-n", "25", "-F", str(folder / "progress.log")])
-    elif a.cmd == "voice":
-        script = read(folder / "checkpoint_script.json")
-        require(script["status"] == "completed", "script", "approve the script first")
-        sections = script["artifacts"]["script"]["sections"]
-        requests = [
-            dict(
-                start_seconds=s["start_seconds"],
-                end_seconds=s["end_seconds"],
-                inputs=speech(s["text"], cfg),
-            )
-            for s in sections
-        ]
-        write(folder / "voice-requests.json", requests)
-        note(
-            folder, f"Prepared {len(requests)} local voice requests. No credits spent."
-        )
     else:
         render(folder, a.cmd == "preview")
 

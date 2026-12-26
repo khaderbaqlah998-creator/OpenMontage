@@ -6,14 +6,9 @@ style: illustrated-watercolor-c
 lead: main_survivor
 expressions: [neutral, focused, curious, thinking, skeptical, happy, love, laughing, excited, relieved, confident, surprised, confused, worried, scared, sad, angry, annoyed, effort, tired, asleep]
 actions: [hold, walk, react, sleep, wake]
+# Optional identity only. OpenMontage directs each performance.
 voice:
-  provider: elevenlabs
-  model_id: eleven_multilingual_v2
-  speed: 0.95
   voice_id_env: SURVIVAL_VOICE_ID
-  sentence_gap_seconds: 0.45
-  reveal_gap_seconds: 1.2
-  paid_by_default: false
 video:
   width: 1920
   height: 1080
