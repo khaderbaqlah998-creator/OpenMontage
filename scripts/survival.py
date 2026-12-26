@@ -225,6 +225,23 @@ def main():
     )
     zoom.add_argument("name")
     zoom.add_argument("--sample", action="store_true")
+    bg = sub.add_parser(
+        "background", help="Plan one illustration. No generation by default."
+    )
+    bg.add_argument("name")
+    bg.add_argument("view", choices=sorted(set(VIEWS) - {"character"}))
+    bg.add_argument("description")
+    mode = bg.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--generate",
+        action="store_true",
+        help="Use built-in Codex image generation with ChatGPT usage",
+    )
+    mode.add_argument(
+        "--paid-api",
+        action="store_true",
+        help="Authorize one separately billed OpenAI reference edit",
+    )
     start = sub.add_parser("init")
     start.add_argument("name")
     start.add_argument("title")
@@ -245,6 +262,16 @@ def main():
         new(a.name, a.title)
         return
     folder = project(a.name)
+    if a.cmd == "background":
+        try:
+            from lib.survival_background import background
+
+            background(
+                folder, a.view, a.description, generate=a.generate, paid=a.paid_api
+            )
+        except (ValueError, ImportError, OSError, subprocess.CalledProcessError) as exc:
+            cli.error(str(exc))
+        return
     cfg = read(folder / "survival.json")
     if a.cmd == "check-zoom":
         output = (cfg["video"]["width"], cfg["video"]["height"])

@@ -23,6 +23,20 @@ Keep the original character kit installed. Place survival-references.zip in the 
 python scripts/survival.py references city "Empty city at rush hour, no cars, a crosswalk and an empty bus shelter on the right"
 ~~~
 
+## Create a background
+
+Use the existing project slug. Run from a shell in the repository root. This prints the verified input paths and prompt without calling a model.
+
+~~~bash
+python scripts/survival.py background empty-city city "At sunrise, a deserted avenue with an empty bus shelter on the right. No cars."
+~~~
+
+After approval for one illustration, append `--generate` to use the current Codex CLI signed in with ChatGPT. It invokes built-in image generation with the selected references in a temporary working directory and uses your plan allowance. If running inside Codex itself, use the native image tool with those same verified files directly instead of recursively launching another CLI session. Preserve the resulting PNG under assets/images and record the reference names in the asset notes.
+
+The shell command saves a PNG and a review record in projects/<slug>/assets/images. It reuses the verified output for an identical request. Change the description to request a variation. Review the actual size, art and framing, then use the PNG basename in staging.json. This does not approve any checkpoint. A stale .pending file after interruption requires checking the previous run before removing the lock.
+
+Only if the user expressly chooses separate API billing for one image, use `--paid-api` instead of `--generate`. This uses the repository OpenAI adapter with GPT Image 2, medium quality, one 2048×1152 edit. It requires the OpenAI SDK and OPENAI_API_KEY from the environment. Never paste keys into chat or commit credentials. The project's cost log uses the adapter's baseline estimate, not a billing ceiling. Reference inputs and output dimensions affect actual cost. Reconcile against provider usage before scaling. A failed API request leaves its reservation pending for review. Neither route retries through the other.
+
 ## Each episode
 
 Tell Codex “Survival channel, 30 seconds. A man wakes in an empty city. Show me the script and shot list before spending credits.” Use a separate slug per episode. The executive producer runs the following once for a fresh project.

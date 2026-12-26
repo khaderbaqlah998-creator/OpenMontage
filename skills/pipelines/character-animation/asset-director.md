@@ -2,7 +2,7 @@
 
 For projects with survival.json, read the snapshot and channels/survival/README.md first. Apply the Survival sample rules to every background. Use assets/images for channel plates in place of the generic backgrounds directory. Keep the actor separate. Record provenance and check the artwork against the private references. Keep normal approval gates. For Survival visuals, follow channels/survival/VISUAL_STYLE.md and inspect the selected images before planning, generation or review.
 
-Survival only. Verify both native dimensions at maximum zoom. Use the establishing image to guide dedicated inserts. Do not upscale a soft crop.
+Survival only. For approved new backgrounds use the built-in Codex image tool with the selected files as inputs. Follow the channel README for the shell workflow. Never fall back to separately billed API calls. Verify both native dimensions at maximum zoom. Use the establishing image to guide dedicated inserts. Do not upscale a soft crop.
 
 ## Goal
 

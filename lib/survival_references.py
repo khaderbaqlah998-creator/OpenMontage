@@ -67,7 +67,7 @@ def references(view, description=None, folder=GALLERY, archive=ARCHIVE):
     return {
         "generation_mode": "edit",
         "image_paths": [str(folder / name) for name in [STYLE, *VIEWS[view]]],
-        "size": "1536x1024",
+        "size": "2048x1152",
         "prompt": (
             f"Paint one clean animation background for this shot: {scene}. "
             "Match image one's fine broken contours, grouped shapes and matte watercolor. "

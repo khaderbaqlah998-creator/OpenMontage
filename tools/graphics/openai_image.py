@@ -74,7 +74,7 @@ class OpenAIImage(BaseTool):
             },
             "size": {
                 "type": "string",
-                "enum": ["1024x1024", "1536x1024", "1024x1536", "auto"],
+                "enum": ["1024x1024", "1536x1024", "1024x1536", "2048x1152", "auto"],
                 "default": "1024x1024",
             },
             "quality": {
