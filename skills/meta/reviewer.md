@@ -1,5 +1,7 @@
 # Reviewer — Meta Skill
 
+For projects with survival.json, follow the camera detail table in channels/survival/VISUAL_STYLE.md. Review peak zoom at full size for each sample and episode. Record the timestamp and separate intentional optical blur from lost line detail. Return soft artwork to assets and excessive zoom to scene planning.
+
 ## When to Use
 
 After completing any pipeline stage's work — before checkpointing. You are the quality gate between "work done" and "work accepted." This skill replaces the Python reviewer class with an instruction-driven self-review protocol.

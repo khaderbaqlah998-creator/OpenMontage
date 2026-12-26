@@ -1,5 +1,6 @@
 import {
   AbsoluteFill,
+  cancelRender,
   Audio,
   Composition,
   Img,
@@ -30,6 +31,9 @@ type Shot = {
 
 // Proposal samples can load episode.json directly, outside the Python renderer.
 function checkActing(s: Shot) {
+  if (s.zoom.length !== 2 || s.zoom.some(z => !Number.isFinite(z) || z < 1 || z > 2)) {
+    throw new Error(s.id + ": use 1–2x zoom and a dedicated illustration for tighter views");
+  }
   if (s.action !== "react" && s.action !== "wake") return;
   if (s.action === "react" && (!s.initial || !s.emotion || s.initial === s.emotion)) {
     throw new Error(s.id + ": choose distinct initial and final expressions");
@@ -58,6 +62,13 @@ function Scene({ shot: s }: { shot: Shot }) {
       <AbsoluteFill style={{ transform: "scale(" + camera + ")" }}>
         <Img
           src={staticFile(s.plate)}
+          onLoad={({ currentTarget: img }) => {
+            const peak = Math.max(...s.zoom);
+            if (peak > 1.15 && (img.naturalWidth < data.width * peak - 1e-7 ||
+                img.naturalHeight < data.height * peak - 1e-7)) {
+              cancelRender(new Error(s.id + ": insufficient background detail for this zoom"));
+            }
+          }}
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
         {s.action && (

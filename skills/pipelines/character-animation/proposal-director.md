@@ -2,6 +2,8 @@
 
 For projects with survival.json, read the snapshot and channels/survival/README.md first. Apply the Survival sample rules before choosing a sample method. Identify the source for the first background and get concept approval before rendering. If the art is missing, present its prompt and wait. Keep normal approval gates. For Survival visuals, follow channels/survival/VISUAL_STYLE.md and inspect the selected images before planning, generation or review.
 
+Survival only. Apply the camera detail table to all sample shots. Budget for dedicated close-ups before promising them.
+
 ## Goal
 
 Present character-animation concepts that are honest about local rigged motion,

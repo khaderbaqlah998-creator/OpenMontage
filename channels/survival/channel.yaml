@@ -28,5 +28,6 @@ review:
   narration: assets
   pacing: edit
   framing: scene_plan
+  zoom_detail: assets
   audio_sync: edit
   technical: compose

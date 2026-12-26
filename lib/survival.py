@@ -230,7 +230,7 @@ def check_stage(folder, stage, data, status):
             stage,
             "review the current export again",
         )
-        for key, owner in cfg["review"].items():
+        for key, owner in {**cfg["review"], "zoom_detail": "assets"}.items():
             require(
                 review.get("checks", {}).get(key) is True,
                 owner,
@@ -254,7 +254,7 @@ def shots(plan, staging, cfg):
         require(
             len(z) == 2 and all(1 <= x <= 2 for x in z),
             "scene_plan",
-            "zoom must be 1–2",
+            f"{ident}: zoom must be 1–2. Use a dedicated illustration above 2x.",
         )
         start, end = [round(s[k] * fps) for k in ("start_seconds", "end_seconds")]
         shot = dict(

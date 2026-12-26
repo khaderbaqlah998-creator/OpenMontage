@@ -2,6 +2,8 @@
 
 For projects with survival.json, read the snapshot and channels/survival/README.md first. Check staging.json against the sample timing rules. Give reactions distinct emotions and a readable hold. Match edits to the measured narration and preserve intentional silence. Keep subtitles off. Keep normal approval gates.
 
+Survival only. Keep background and vector actor scale separate. Include cumulative zoom in the shot plan and retest after reframing.
+
 ## Goal
 
 Produce `edit_decisions` and `action_timeline`.

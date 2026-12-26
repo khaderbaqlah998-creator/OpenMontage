@@ -27,6 +27,7 @@ from lib.survival import (
     speech,
 )
 from lib.survival_references import VIEWS, references, install_gallery, GALLERY, ARCHIVE
+from lib.survival_zoom import check_plates
 from schemas.artifacts import validate_artifact
 
 
@@ -97,6 +98,8 @@ def render(folder, demo=False):
         staging = read(folder / "staging.json")
     validate_artifact("scene_plan", plan)
     frames, items = shots(plan, staging, cfg)
+    size = (1280, 720) if demo else (cfg["video"]["width"], cfg["video"]["height"])
+    plates = check_plates(items, folder / "assets/images", size)
     composer = ROOT / "remotion-composer"
     target = folder / "renders" / ("preview.mp4" if demo else "episode.mp4")
     audio = folder / "assets/audio/master.wav"
@@ -132,19 +135,7 @@ def render(folder, demo=False):
         for name in ("Survivor.tsx", "Expressions.tsx"):
             shutil.copyfile(PRIVATE / name, tmp / name)
         shutil.copyfile(HOME / "Film.tsx", tmp / "Film.tsx")
-        for shot in items:
-            name = shot["plate"]
-            require(
-                re.fullmatch(r"[a-zA-Z0-9_-]+\.(png|jpe?g|webp)", name),
-                "assets",
-                "invalid plate name",
-            )
-            src = (
-                PRIVATE / name
-                if name == "cabin.webp"
-                else folder / "assets/images" / name
-            )
-            require(src.is_file() and not src.is_symlink(), "assets", f"missing {name}")
+        for name, src in plates.items():
             shutil.copyfile(src, public / name)
         if not demo:
             shutil.copyfile(audio, public / "master.wav")
@@ -189,7 +180,6 @@ def render(folder, demo=False):
             )
         )
         v = next(s for s in probe["streams"] if s["codec_type"] == "video")
-        size = (1280, 720) if demo else (cfg["video"]["width"], cfg["video"]["height"])
         require(
             (v["width"], v["height"]) == size
             and int(v["nb_frames"]) == frames
@@ -208,7 +198,10 @@ def render(folder, demo=False):
             folder / "channel-review.json",
             dict(
                 sha256=digest(target),
-                checks={k: True if k == "technical" else None for k in cfg["review"]},
+                checks={
+                    k: True if k == "technical" else None
+                    for k in {**cfg["review"], "zoom_detail": "assets"}
+                },
             ),
         )
     note(
@@ -227,6 +220,11 @@ def main():
     refs.add_argument("view", choices=sorted(VIEWS))
     refs.add_argument("description", nargs="?")
     sub.add_parser("install-references", help="Refresh the private visual gallery")
+    zoom = sub.add_parser(
+        "check-zoom", help="Check staged episode or proposal plates without rendering"
+    )
+    zoom.add_argument("name")
+    zoom.add_argument("--sample", action="store_true")
     start = sub.add_parser("init")
     start.add_argument("name")
     start.add_argument("title")
@@ -248,6 +246,22 @@ def main():
         return
     folder = project(a.name)
     cfg = read(folder / "survival.json")
+    if a.cmd == "check-zoom":
+        output = (cfg["video"]["width"], cfg["video"]["height"])
+        try:
+            if a.sample:
+                items = read(folder / "sample/episode.json")["shots"]
+                check_plates(items, folder / "sample/public", output, use_cabin=False)
+            else:
+                staging = read(folder / "staging.json")
+                check_plates(
+                    [dict(row, id=key) for key, row in staging.items()],
+                    folder / "assets/images",
+                    output,
+                )
+        except (ValueError, KeyError, FileNotFoundError) as err:
+            cli.error(str(err))
+        return
     if a.cmd == "watch":
         subprocess.run(["tail", "-n", "25", "-F", str(folder / "progress.log")])
     elif a.cmd == "voice":

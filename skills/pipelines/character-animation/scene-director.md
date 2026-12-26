@@ -2,6 +2,8 @@
 
 For projects with survival.json, read the snapshot and channels/survival/README.md first. Track the same landmark, light direction and walking surface across cuts. Pair each clue with a visible response. Leave time to see the final pose. Keep normal approval gates. For Survival visuals, follow channels/survival/VISUAL_STYLE.md and inspect the selected images before planning, generation or review.
 
+Survival only. Plan the tightest background scale per shot using the camera detail table. Above 2× request a new illustrated angle and restart near 1×.
+
 ## Goal
 
 Produce a `scene_plan` where each scene is feasible for rigged character
