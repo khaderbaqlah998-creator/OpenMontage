@@ -116,3 +116,8 @@ pytest-of-*/
 
 # GFPGAN/facexlib download face-detection weights to ./gfpgan/weights at runtime
 gfpgan/
+
+# Survival production inputs are private, including temporary rendering copies.
+.survival-private/
+survival-private.zip
+remotion-composer/.survival-*/

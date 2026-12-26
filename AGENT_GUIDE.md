@@ -1,5 +1,7 @@
 # OpenMontage - Agent Guide
 
+For a Survival channel request or an illustrated survival hypothetical with the recurring survivor, read channels/survival/README.md first. Use the character-animation pipeline and its channel init command for a fresh episode. Resume existing survival.json projects with that guide. Respect an explicit different workflow.
+
 Start here. This is the complete operating guide and agent contract for OpenMontage.
 
 For architecture, key files, and conventions see [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md).

@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "style": {"visual_style": "illustrated-watercolor-c", "line_style": "dark, rounded strokes"},
+  "characters": [{
+    "id": "main_survivor",
+    "role": "lead",
+    "body_type": "round ivory face and single-stroke limbs",
+    "style": "illustrated-watercolor-c",
+    "silhouette_notes": "Backward navy cap, turquoise strap, gold star, dark hair, oval feet",
+    "constraints": ["reuse-approved-rig", "no-scarf", "keep-cap", "fixed-proportions"],
+    "required_emotions": ["focused", "surprised"],
+    "required_actions": ["walk", "react"]
+  }]
+}

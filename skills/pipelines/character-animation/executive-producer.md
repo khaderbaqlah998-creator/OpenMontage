@@ -1,5 +1,7 @@
 # Executive Producer - Character Animation Pipeline
 
+For a Survival channel request or an illustrated survival hypothetical with the recurring survivor, read channels/survival/README.md first. Use the character-animation pipeline and its channel init command for a fresh episode. Resume existing survival.json projects with that guide. Respect an explicit different workflow.
+
 ## When To Use
 
 Use this pipeline when the requested deliverable depends on reusable animated

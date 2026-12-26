@@ -565,6 +565,13 @@ def write_checkpoint(
 
     validate_checkpoint(checkpoint)
 
+    if (pipeline_dir / project_id / "survival.json").is_file():
+        from lib.survival import check_stage
+        try:
+            check_stage(pipeline_dir / project_id, stage, artifacts, status)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise CheckpointValidationError(str(exc)) from exc
+
     # Reject invalid stage/artifact payloads before persisting their decisions.
     if "decision_log" in artifacts and isinstance(artifacts["decision_log"], dict):
         _merge_decision_log(pipeline_dir, project_id, artifacts["decision_log"])
@@ -583,6 +590,12 @@ def write_checkpoint(
     _archive_superseded_checkpoint(path, stage)
     import os
     os.replace(tmp_path, path)
+    if (path.parent / "survival.json").is_file():
+        try:
+            with (path.parent / "progress.log").open("a", encoding="utf-8") as log:
+                print(datetime.now(timezone.utc).isoformat(), stage, status, file=log)
+        except OSError:
+            pass  # The checkpoint already succeeded. Logging is best effort.
 
     return path
 

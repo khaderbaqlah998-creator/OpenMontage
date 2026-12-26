@@ -1,0 +1,4 @@
+{
+  "arrival":{"plate":"cabin.webp","x":420,"feet":953,"scale":1.3,"zoom":[1,1.04]},
+  "reaction":{"plate":"cabin.webp","x":930,"feet":1480,"scale":4,"zoom":[1.25,1.25],"from":"focused","change":0.32}
+}

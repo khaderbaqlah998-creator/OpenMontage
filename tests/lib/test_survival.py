@@ -1,0 +1,129 @@
+import json
+import pytest
+
+from lib import survival as channel
+from lib.checkpoint import CheckpointValidationError, write_checkpoint
+from schemas.artifacts import validate_artifact
+
+
+@pytest.fixture
+def folder(tmp_path):
+    (tmp_path / "survival.json").write_text(json.dumps(channel.profile()))
+    return tmp_path
+
+
+def test_example_timeline_and_schemas():
+    scene = channel.read(channel.HOME / "example.json")
+    validate_artifact("scene_plan", scene)
+    validate_artifact("character_design", channel.read(channel.HOME / "template.json"))
+    frames, shots = channel.shots(
+        scene, channel.read(channel.HOME / "staging.json"), channel.profile()
+    )
+    assert frames == 180 and shots[1]["start"] == 105
+    assert [s["action"] for s in shots] == ["walk", "react"]
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [("character_id", "another"), ("emotion", "random"), ("action_sequence", ["fly"])],
+)
+def test_reject_drift(key, value):
+    scene = channel.read(channel.HOME / "example.json")
+    scene["scenes"][0]["character_actions"][0][key] = value
+    with pytest.raises(ValueError, match="scene_plan"):
+        channel.check_plan(scene, channel.profile())
+
+
+def test_missing_plate_and_timing():
+    scene = channel.read(channel.HOME / "example.json")
+    with pytest.raises(ValueError, match="assets"):
+        channel.shots(scene, {}, channel.profile())
+    scene["scenes"][1]["start_seconds"] = 4
+    with pytest.raises(ValueError, match="gap"):
+        channel.check_plan(scene, channel.profile())
+
+
+def test_voice(monkeypatch):
+    monkeypatch.setenv("SURVIVAL_VOICE_ID", "test")
+    assert channel.speech("Hello") == dict(
+        text="Hello", voice_id="test", model_id="eleven_multilingual_v2", speed=0.95
+    )
+
+
+def test_missing_kit(tmp_path):
+    with pytest.raises(ValueError, match="approved private kit"):
+        channel.verify_pack(tmp_path)
+
+
+def test_checkpoint_opt_in(folder):
+    from tests.contracts.test_phase0_contracts import sample_artifact
+
+    for stage, key in [
+        ("research", "research_brief"),
+        ("proposal", "proposal_packet"),
+        ("script", "script"),
+    ]:
+        payload = sample_artifact(key)
+        if stage == "proposal":
+            payload["production_plan"]["pipeline"] = "character-animation"
+        write_checkpoint(
+            folder.parent,
+            folder.name,
+            stage,
+            "completed",
+            {key: payload},
+            pipeline_type="character-animation",
+            human_approved=True,
+        )
+    with pytest.raises(CheckpointValidationError, match="Survival"):
+        write_checkpoint(
+            folder.parent,
+            folder.name,
+            "character_design",
+            "awaiting_human",
+            {},
+            pipeline_type="character-animation",
+        )
+    (folder / "survival.json").unlink()
+    write_checkpoint(
+        folder.parent,
+        folder.name,
+        "character_design",
+        "awaiting_human",
+        {},
+        pipeline_type="character-animation",
+    )
+
+
+def test_edit_blocks_transcript(folder):
+    with pytest.raises(ValueError, match="subtitles"):
+        channel.check_stage(
+            folder,
+            "edit",
+            {
+                "edit_decisions": {
+                    "render_runtime": "remotion",
+                    "subtitles": {"enabled": True},
+                }
+            },
+            "completed",
+        )
+
+
+def test_routes_failure_and_rejects_stale_review(folder):
+    (folder / "renders").mkdir()
+    movie = folder / "renders/episode.mp4"
+    movie.write_bytes(b"test")
+    artifact = {"final_review": {"status": "pass"}}
+    checks = dict.fromkeys(channel.profile()["review"], True)
+    checks["foot_contact"] = False
+    report = folder / "channel-review.json"
+    report.write_text(json.dumps(dict(sha256=channel.digest(movie), checks=checks)))
+    with pytest.raises(ValueError, match="rig_plan"):
+        channel.check_stage(folder, "compose", artifact, "completed")
+    checks["foot_contact"] = True
+    report.write_text(json.dumps(dict(sha256=channel.digest(movie), checks=checks)))
+    channel.check_stage(folder, "compose", artifact, "completed")
+    movie.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="review the current export"):
+        channel.check_stage(folder, "compose", artifact, "completed")

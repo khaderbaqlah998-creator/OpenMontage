@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "scenes": [
+    {"id":"arrival","type":"character_scene","description":"He walks across the snow, scanning the cabin.","start_seconds":0,"end_seconds":3.5,"framing":"wide","movement":"gentle push","required_assets":[{"type":"background","description":"cabin.webp","source":"provided"}],"character_actions":[{"character_id":"main_survivor","emotion":"focused","action_sequence":["walk"]}]},
+    {"id":"reaction","type":"character_scene","description":"A sound makes him stop and look up.","start_seconds":3.5,"end_seconds":6,"framing":"close_up","movement":"hold","required_assets":[{"type":"background","description":"cabin.webp","source":"provided"}],"character_actions":[{"character_id":"main_survivor","emotion":"surprised","action_sequence":["react"]}]}
+  ]
+}

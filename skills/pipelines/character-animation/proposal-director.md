@@ -1,5 +1,7 @@
 # Proposal Director - Character Animation Pipeline
 
+For projects containing survival.json, read that snapshot and the director instructions in channels/survival/README.md before starting. Apply the channel constraints to this stage and retain normal approval gates.
+
 ## Goal
 
 Present character-animation concepts that are honest about local rigged motion,
