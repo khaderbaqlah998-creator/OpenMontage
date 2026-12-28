@@ -1,4 +1,4 @@
-"""Channel workspace, private pack import and deterministic Remotion composition."""
+"""Channel workspace, private pack import and native OpenMontage composition."""
 
 import argparse
 from datetime import datetime, timezone
@@ -84,89 +84,107 @@ def new(name, title):
 def render(folder, demo=False):
     cfg = read(folder / "survival.json")
     verify_pack()
-    if demo:
-        plan = read(HOME / "example.json")
-        staging = read(HOME / "staging.json")
-    else:
-        for stage in ("scene_plan", "assets", "edit"):
-            checkpoint = read(folder / f"checkpoint_{stage}.json")
-            require(
-                checkpoint["status"] == "completed",
-                stage,
-                "complete the checkpoint first",
-            )
-            if stage == "scene_plan":
-                plan = checkpoint["artifacts"]["scene_plan"]
-        staging = read(folder / "staging.json")
-    validate_artifact("scene_plan", plan)
-    frames, items = shots(plan, staging, cfg)
-    size = (1280, 720) if demo else (cfg["video"]["width"], cfg["video"]["height"])
-    plates = check_plates(items, folder / "assets/images", size)
+    from tools.video.video_compose import VideoCompose
+
     composer = ROOT / "remotion-composer"
-    target = folder / "renders" / ("preview.mp4" if demo else "episode.mp4")
-    audio = folder / "assets/audio/master.wav"
-    if not demo:
-        require(
-            audio.is_file(),
-            "assets",
-            "supply the approved mix at assets/audio/master.wav",
-        )
-        secs = subprocess.check_output(
-            [
-                "ffprobe",
-                "-v",
-                "error",
-                "-show_entries",
-                "format=duration",
-                "-of",
-                "csv=p=0",
-                str(audio),
-            ],
-            text=True,
-        )
-        require(
-            abs(float(secs) * cfg["video"]["fps"] - frames) <= 1,
-            "edit",
-            "align audio to one frame",
-        )
-    note(folder, f"Rendering {frames} frames with the approved character")
+    target = folder / "renders" / ("preview.mp4" if demo else "final.mp4")
+    size = (1280, 720) if demo else (cfg["video"]["width"], cfg["video"]["height"])
     with tempfile.TemporaryDirectory(prefix=".survival-", dir=composer) as work:
         tmp = Path(work)
-        public = tmp / "public"
-        public.mkdir()
-        for name in ("Survivor.tsx", "Expressions.tsx"):
-            shutil.copyfile(PRIVATE / name, tmp / name)
-        shutil.copyfile(HOME / "Film.tsx", tmp / "Film.tsx")
-        for name, src in plates.items():
-            shutil.copyfile(src, public / name)
-        if not demo:
-            shutil.copyfile(audio, public / "master.wav")
-        write(
-            tmp / "episode.json",
-            dict(
-                cfg["video"],
-                frames=frames,
-                shots=items,
-                audio=None if demo else "master.wav",
-            ),
-        )
-        cmd = [
-            str(composer / "node_modules/.bin/remotion"),
-            "render",
-            str(tmp / "Film.tsx"),
-            "Survival",
-            str(tmp / "out.mp4"),
-            "--codec=h264",
-            "--concurrency=2",
-            "--public-dir=" + str(public),
-        ]
         if demo:
-            cmd.append("--scale=0.6666666666666666")
+            plan = read(HOME / "example.json")
+            frames, items = shots(plan, read(HOME / "staging.json"), cfg)
+            public = tmp / "public"
+            public.mkdir()
+            for name in ("Survivor.tsx", "Expressions.tsx"):
+                shutil.copyfile(PRIVATE / name, tmp / name)
+            shutil.copyfile(HOME / "Film.tsx", tmp / "Film.tsx")
+            for name, src in check_plates(
+                items, folder / "assets/images", size
+            ).items():
+                shutil.copyfile(src, public / name)
+            write(
+                tmp / "episode.json",
+                dict(cfg["video"], frames=frames, shots=items, audio=None),
+            )
+            edit = dict(
+                render_runtime="remotion",
+                composition_mode="atelier",
+                bespoke=dict(
+                    entry=str(tmp / "Film.tsx"),
+                    composition_id="Survival",
+                    public_dir=str(public),
+                    scale=2 / 3,
+                    concurrency=2,
+                    art_direction="Watercolor cabin rig diagnostic with approved blue cap.",
+                ),
+            )
+            manifest = {}
+        else:
+            artifacts = {}
+            for stage in ("proposal", "script", "scene_plan", "assets", "edit"):
+                checkpoint = read(folder / f"checkpoint_{stage}.json")
+                require(
+                    checkpoint["status"] == "completed",
+                    stage,
+                    "complete checkpoint first",
+                )
+                artifacts.update(checkpoint["artifacts"])
+            edit = artifacts["edit_decisions"]
+            manifest = artifacts["asset_manifest"]
+            validate_artifact("edit_decisions", edit)
+            scenes = artifacts["scene_plan"]["scenes"]
+            frames = round(
+                max(scene["end_seconds"] for scene in scenes) * cfg["video"]["fps"]
+            )
+        note(folder, f"Rendering {frames} frames with OpenMontage video_compose")
+        target.parent.mkdir(exist_ok=True)
+        evidence = target.parent / (target.stem + "-qa")
+        evidence.mkdir(exist_ok=True)
+        output = evidence / "candidate.mp4"
+        output.unlink(missing_ok=True)
+        inputs = dict(
+            operation="render",
+            edit_decisions=edit,
+            asset_manifest=manifest,
+            output_path=str(output),
+        )
         if os.environ.get("BROWSER_PATH"):
-            cmd.append("--browser-executable=" + os.environ["BROWSER_PATH"])
-        with (folder / "render.log").open("w") as log:
-            subprocess.run(
-                cmd, cwd=composer, stdout=log, stderr=subprocess.STDOUT, check=True
+            inputs["remotion_browser_executable"] = os.environ["BROWSER_PATH"]
+        if not demo:
+            inputs["proposal_packet"] = artifacts["proposal_packet"]
+            inputs["script_text"] = " ".join(
+                section["text"] for section in artifacts["script"]["sections"]
+            )
+            transcript = folder / "assets/audio/transcript.json"
+            if transcript.is_file():
+                inputs["narration_transcript_path"] = str(transcript)
+            require(
+                abs(
+                    artifacts["script"]["total_duration_seconds"] * cfg["video"]["fps"]
+                    - frames
+                )
+                <= 1,
+                "scene_plan",
+                "align the edit with the approved script duration",
+            )
+        result = VideoCompose().execute(inputs)
+        report = (result.data or {}).get("final_review")
+        write(
+            evidence / "review.json",
+            dict(review=report, sha256=digest(output) if output.exists() else None),
+        )
+        require(result.success, "compose", result.error or "video_compose failed")
+        require(
+            report and report.get("status") != "fail",
+            "compose",
+            "missing or failed native review",
+        )
+        if not demo:
+            require(
+                report.get("status") == "pass",
+                "compose",
+                f"native review requires revision. Inspect {evidence / 'review.json'}",
             )
         probe = json.loads(
             subprocess.check_output(
@@ -177,7 +195,7 @@ def render(folder, demo=False):
                     "-show_streams",
                     "-of",
                     "json",
-                    str(tmp / "out.mp4"),
+                    str(output),
                 ]
             )
         )
@@ -194,7 +212,9 @@ def render(folder, demo=False):
             "compose",
             "missing audio",
         )
-        shutil.move(str(tmp / "out.mp4"), target)
+        output.replace(target)
+        report["output_path"] = str(target)
+        write(evidence / "review.json", dict(review=report, sha256=digest(target)))
     if not demo:
         write(
             folder / "channel-review.json",
@@ -247,7 +267,7 @@ def main():
     start = sub.add_parser("init")
     start.add_argument("name")
     start.add_argument("title")
-    for cmd in ("preview", "render", "watch"):
+    for cmd in ("preview", "render", "watch", "stage-rig"):
         sub.add_parser(cmd).add_argument("name")
     a = cli.parse_args()
     if a.cmd == "install-references":
@@ -291,7 +311,22 @@ def main():
         except (ValueError, KeyError, FileNotFoundError) as err:
             cli.error(str(err))
         return
-    if a.cmd == "watch":
+    if a.cmd == "stage-rig":
+        verify_pack()
+        dest = ROOT / "remotion-composer" / "projects" / folder.name
+        dest.mkdir(parents=True, exist_ok=True)
+        for name in ("Survivor.tsx", "Expressions.tsx"):
+            path = dest / name
+            if path.exists():
+                require(
+                    digest(path) == digest(PRIVATE / name),
+                    "rig_plan",
+                    f"local changes in {path}",
+                )
+            else:
+                shutil.copyfile(PRIVATE / name, path)
+        print("Rig available in", dest)
+    elif a.cmd == "watch":
         subprocess.run(["tail", "-n", "25", "-F", str(folder / "progress.log")])
     else:
         render(folder, a.cmd == "preview")

@@ -149,9 +149,17 @@ def test_edit_blocks_transcript(folder):
 
 def test_routes_failure_and_rejects_stale_review(folder):
     (folder / "renders").mkdir()
-    movie = folder / "renders/episode.mp4"
+    movie = folder / "renders/final.mp4"
     movie.write_bytes(b"test")
-    artifact = {"final_review": {"status": "pass"}}
+    artifact = {
+        "final_review": {"status": "pass"},
+        "character_qa_report": {"status": "pass"},
+    }
+    native = folder / "renders/final-qa/review.json"
+    native.parent.mkdir()
+    native.write_text(
+        json.dumps(dict(sha256=channel.digest(movie), review={"status": "pass"}))
+    )
     checks = dict.fromkeys(channel.profile()["review"], True)
     checks["foot_contact"] = False
     report = folder / "channel-review.json"
@@ -161,6 +169,33 @@ def test_routes_failure_and_rejects_stale_review(folder):
     checks["foot_contact"] = True
     report.write_text(json.dumps(dict(sha256=channel.digest(movie), checks=checks)))
     channel.check_stage(folder, "compose", artifact, "completed")
+    native.write_text(
+        json.dumps(dict(sha256=channel.digest(movie), review={"status": "revise"}))
+    )
+    with pytest.raises(ValueError, match="review the current export"):
+        channel.check_stage(folder, "compose", artifact, "completed")
+    native.write_text(
+        json.dumps(dict(sha256=channel.digest(movie), review={"status": "pass"}))
+    )
     movie.write_bytes(b"changed")
     with pytest.raises(ValueError, match="review the current export"):
         channel.check_stage(folder, "compose", artifact, "completed")
+
+
+def test_native_scene_freedom(folder, monkeypatch):
+    monkeypatch.setattr(channel, "verify_pack", lambda: None)
+    cast = channel.read(channel.HOME / "template.json")
+    cast["characters"][0]["required_actions"] += ["open_door"]
+    cast["characters"].insert(0, {"id": "friend"})
+    channel.check_stage(
+        folder, "character_design", {"character_design": cast}, "completed"
+    )
+    scene = channel.read(channel.HOME / "example.json")
+    scene["scenes"][0]["character_actions"][0]["action_sequence"].append("open_door")
+    validate_artifact("scene_plan", scene)
+    channel.check_stage(folder, "scene_plan", {"scene_plan": scene}, "completed")
+    cast["characters"][1]["silhouette_notes"] = "different hat"
+    with pytest.raises(ValueError, match="identity"):
+        channel.check_stage(
+            folder, "character_design", {"character_design": cast}, "completed"
+        )

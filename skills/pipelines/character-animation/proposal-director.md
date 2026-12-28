@@ -1,8 +1,6 @@
 # Proposal Director - Character Animation Pipeline
 
-For projects with survival.json, read the snapshot and channels/survival/README.md first. Apply the Survival sample rules before choosing a sample method. Identify the source for the first background and get concept approval before rendering. If the art is missing, present its prompt and wait. Keep normal approval gates. For Survival visuals, follow channels/survival/VISUAL_STYLE.md and inspect the selected images before planning, generation or review.
-
-Survival only. Apply the camera detail table to all sample shots. Budget for dedicated close-ups before promising them.
+For Survival, follow channels/survival/README.md for visual references and sample review. Propose native Remotion atelier when using the private React rig. Record the approved runtime and composition mode. Keep the standard approvals.
 
 ## Goal
 

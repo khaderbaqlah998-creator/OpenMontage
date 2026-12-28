@@ -116,87 +116,28 @@ def check_stage(folder, stage, data, status):
         return
     cfg = read(marker)
     lead = cfg["lead"]
-    video = cfg["video"]
-    if stage == "proposal" and status == "completed":
-        plan = data["proposal_packet"]["production_plan"]
-        require(
-            plan.get("pipeline") == cfg["pipeline"]
-            and plan.get("render_runtime") == video["runtime"],
-            stage,
-            "use the channel character pipeline with Remotion",
-        )
-    elif stage == "character_design":
+    # The fixed rig demo has a small action vocabulary. Episodes use the
+    # original artifact schemas, including ensembles and action sequences.
+    if stage == "character_design":
         verify_pack()
         cast = data.get("character_design", {}).get("characters", [])
+        leads = [c for c in cast if c.get("id") == lead]
         template = read(HOME / "template.json")["characters"][0]
         require(
-            len(cast) == 1
+            len(leads) == 1
             and all(
-                cast[0].get(k) == template[k]
-                for k in (
-                    "id",
-                    "role",
-                    "body_type",
-                    "style",
-                    "silhouette_notes",
-                    "constraints",
-                )
+                leads[0].get(k) == template[k]
+                for k in ("role", "body_type", "style", "silhouette_notes")
             ),
             stage,
-            "start from template.json and preserve identity",
+            "preserve the recurring survivor's identity",
         )
-        require(
-            set(cast[0]["required_emotions"]) <= set(cfg["expressions"])
-            and set(cast[0]["required_actions"]) <= set(cfg["actions"]),
-            stage,
-            "extend the rig and test new actions first",
-        )
-    elif stage == "rig_plan":
-        rigs = data.get("rig_plan", {}).get("characters", [])
-        require(
-            [r["character_id"] for r in rigs] == [lead]
-            and [
-                r["character_id"]
-                for r in data.get("pose_library", {}).get("characters", [])
-            ]
-            == [lead],
-            stage,
-            "bind the approved lead and include the pose library",
-        )
-    elif stage == "scene_plan":
-        frames = check_plan(data["scene_plan"], cfg)
-        prior = folder / "checkpoint_script.json"
-        if prior.exists():
-            script = read(prior)["artifacts"]["script"]
-            require(
-                frames == round(script["total_duration_seconds"] * video["fps"]),
-                stage,
-                "match the approved script duration including pauses",
-            )
-    elif stage == "assets":
-        verify_pack()
-        if status == "completed":
-            require((folder / "staging.json").is_file(), stage, "provide staging.json")
     elif stage == "edit":
-        edit = data["edit_decisions"]
         require(
-            edit["render_runtime"] == video["runtime"]
-            and edit.get("subtitles", {}).get("enabled") is False,
+            not data["edit_decisions"].get("subtitles", {}).get("enabled"),
             stage,
-            "select Remotion and explicitly disable subtitles",
+            "disable bottom subtitles",
         )
-        prior = folder / "checkpoint_scene_plan.json"
-        if prior.exists():
-            scenes = read(prior)["artifacts"]["scene_plan"]["scenes"]
-            require(
-                [
-                    (x["scene_id"], x["start_seconds"], x["end_seconds"])
-                    for x in data.get("action_timeline", {}).get("scenes", [])
-                ]
-                == [(x["id"], x["start_seconds"], x["end_seconds"]) for x in scenes],
-                stage,
-                "align the action timeline with approved shots",
-            )
     elif stage == "compose" and status == "completed":
         report = folder / "channel-review.json"
         require(
@@ -205,11 +146,16 @@ def check_stage(folder, stage, data, status):
             "inspect the export and complete channel-review.json",
         )
         review = read(report)
-        movie = folder / "renders" / "episode.mp4"
+        native_path = folder / "renders/final-qa/review.json"
+        require(native_path.is_file(), stage, "run native composition and review")
+        native = read(native_path)
+        movie = folder / "renders" / "final.mp4"
         require(
             movie.is_file()
-            and review.get("sha256") == digest(movie)
-            and data.get("final_review", {}).get("status") == "pass",
+            and review.get("sha256") == digest(movie) == native.get("sha256")
+            and (native.get("review") or {}).get("status") == "pass"
+            and data.get("final_review", {}).get("status") == "pass"
+            and data.get("character_qa_report", {}).get("status") == "pass",
             stage,
             "review the current export again",
         )

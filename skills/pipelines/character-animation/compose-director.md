@@ -1,8 +1,6 @@
 # Compose Director - Character Animation Pipeline
 
-For projects with survival.json, read the snapshot and channels/survival/README.md first. Use the channel Remotion path in the guide instead of the generic HyperFrames handoff below. Review renders/episode.mp4 and the matching channel-review.json for final delivery. Keep the standard QA checks. Keep normal approval gates. For Survival visuals, follow channels/survival/VISUAL_STYLE.md and inspect the selected images before planning, generation or review.
-
-Survival only. Run check-zoom before rendering samples and episodes. Review peak detail at full output size and document deliberate blur.
+For Survival, follow the approved runtime and the native video_compose workflow below. Steps 1–2 of Review Workflow apply to HyperFrames. For Remotion use the project entry and actual preview for character QA. See channels/survival/README.md for staging and review evidence.
 
 ## Goal
 

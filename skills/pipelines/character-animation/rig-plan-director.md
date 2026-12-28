@@ -1,6 +1,6 @@
 # Rig Plan Director - Character Animation Pipeline
 
-For projects with survival.json, read the snapshot and channels/survival/README.md first. Reuse Survivor.tsx and Expressions.tsx. Map each beat to an existing action and flag any missing pose before promising it. Skip generic rig regeneration. Keep normal approval gates.
+For Survival, reuse the verified rig for the recurring lead. Document its supported poses, extend and test new movements when needed, and follow the normal process for additional characters.
 
 ## Goal
 
