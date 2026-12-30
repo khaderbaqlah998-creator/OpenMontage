@@ -1,180 +1,14 @@
-**English** | [Português (Brasil)](README_pt-BR.md) | [Español](README_es.md) | [简体中文](README_zh-CN.md)
+# Survival Studio · OpenMontage
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/monty-dark.svg">
-    <img src="assets/monty-light.svg" alt="Monty the Clapper — the official mascot of OpenMontage" width="200">
-  </picture>
-</p>
+Start with the [Survival channel guide](channels/survival/README.md) for the approved character, watercolor references and channel workflow. Keep private assets and credentials out of Git.
 
-<p align="center"><sub><em>Monty the Clapper — the official mascot of OpenMontage</em></sub></p>
+Open `Survival.code-workspace` in VS Code for a focused Explorer view. Open the repository folder directly to see all integrations.
 
-<h1 align="center">OpenMontage</h1>
+- [Character animation pipeline](pipeline_defs/character-animation.yaml)
+- [Agent guide](AGENT_GUIDE.md)
+- [Original OpenMontage documentation and demos](https://github.com/khaderbaqlah998-creator/OpenMontage/tree/15fcfd1de7d4b59e12998f62f30bbac652ec0697)
 
-<p align="center"><strong>The first open-source, agentic video production system.</strong></p>
-
-<p align="center">
-  <a href="https://openmontage.video"><img src="https://img.shields.io/badge/Website-openmontage.video-d14a28?style=for-the-badge" alt="openmontage.video"></a>
-</p>
-
-<p align="center">
-  <a href="https://openmontage.video/#download">Download Studio</a> &nbsp;·&nbsp;
-  <a href="#see-what-you-can-make-or-edit">Examples</a> &nbsp;·&nbsp;
-  <a href="#quick-start">Self Setup</a> &nbsp;·&nbsp;
-  <a href="#try-these-prompts">Prompts</a> &nbsp;·&nbsp;
-  <a href="#pipelines">Pipelines</a> &nbsp;·&nbsp;
-  <a href="docs/PROVIDERS.md">Providers</a> &nbsp;·&nbsp;
-  <a href="#how-it-works">How It Works</a>
-</p>
-
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPLv3-blue.svg" alt="License"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/trending">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/repo-of-the-day-dark.svg">
-      <img alt="🏆 #1 Repository of the Day on GitHub Trending" src=".github/assets/repo-of-the-day-light.svg" height="60">
-    </picture>
-  </a>
-</p>
-
-<p align="center"><strong>Follow The Build</strong></p>
-
-<p align="center">
-  <a href="https://www.youtube.com/@OpenMontage"><img src="https://img.shields.io/badge/YouTube-%40OpenMontage-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube"></a>
-  <a href="https://www.instagram.com/openmontageinc/"><img src="https://img.shields.io/badge/Instagram-%40openmontageinc-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram @openmontageinc"></a>
-  <a href="https://x.com/calesthioailabs"><img src="https://img.shields.io/badge/X-%40calesthioailabs-111111?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://github.com/calesthio/OpenMontage/discussions"><img src="https://img.shields.io/badge/Community-GitHub%20Discussions-0b1220?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Discussions"></a>
-</p>
-
----
-
-Turn your AI coding assistant into a full video production studio. Describe what you want in plain language — your agent handles research, scripting, asset generation, editing, and final composition.
-
-The easiest way to get started is with **[OpenMontage Studio](https://openmontage.video/)**, our desktop app. Prefer to set up the open-source project yourself? Follow the [Quick Start](#quick-start).
-
-## See what you can make or edit
-
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>Cinematic shots</strong><video src="https://github.com/user-attachments/assets/ab604493-4a7c-4d84-86b5-3d11afe96b3b" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Motion graphics</strong><video src="https://github.com/user-attachments/assets/a46da26d-c674-42c8-a810-7fece8d8aca6" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Impossible one-takes</strong><video src="https://github.com/user-attachments/assets/10170b14-20e3-462d-b51a-7271acf831d7" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>Game ads</strong><video src="https://github.com/user-attachments/assets/149888d5-757e-4a3b-bc5f-5a0feedf3062" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Brand promos</strong><video src="https://github.com/user-attachments/assets/7c3c3e03-ccb4-4792-a6b6-be33fe7a6431" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Product demos</strong><video src="https://github.com/user-attachments/assets/0f748599-fa06-499f-b55c-94024dc0f5af" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>3D worlds</strong><video src="https://github.com/user-attachments/assets/d7b3b382-cde7-49c1-b45e-19717e8d98c8" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Hand-drawn anime</strong><video src="https://github.com/user-attachments/assets/8d09066d-b78d-4ae8-a05a-6ee84c84bc63" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Document explainers</strong><video src="https://github.com/user-attachments/assets/e458d5d8-eb90-4547-898c-918d98e74b09" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>AI presenters</strong><video src="https://github.com/user-attachments/assets/a0e1df6f-b37f-4d12-9fe1-cccdb1bb2c72" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>UGC ads</strong><video src="https://github.com/user-attachments/assets/04324bc0-6503-45a9-aa07-68fab4ac241a" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Animated shorts</strong><video src="https://github.com/user-attachments/assets/ac2d159a-919f-483a-a6d2-a9244e5103d9" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>Product animation</strong><video src="https://github.com/user-attachments/assets/76e08458-5745-4799-98de-401f63da9ca0" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Commercials</strong><video src="https://github.com/user-attachments/assets/ebe40abb-c7e0-42e1-8468-f5e1f43bf842" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Reference ads</strong><video src="https://github.com/user-attachments/assets/56782d7a-26a2-4c8a-846f-aa7f152b2c02" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>App screens</strong><video src="https://github.com/user-attachments/assets/c3d91696-a982-42d8-9dde-83bc1fa0dd25" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Colour palettes</strong><video src="https://github.com/user-attachments/assets/2c7cfa54-3d0d-4669-af7e-e484f953cbff" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Screen tracking</strong><video src="https://github.com/user-attachments/assets/c8c75ff6-a5ba-44e6-9107-05ba714290a8" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>Colour grading</strong><video src="https://github.com/user-attachments/assets/8051e57a-1cb5-45bf-8701-9c9ea68009ed" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Recolouring</strong><video src="https://github.com/user-attachments/assets/3d11d676-e049-43d6-af7b-91c8d7dc0f5e" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Background swaps</strong><video src="https://github.com/user-attachments/assets/b666efe8-538d-45b8-b37f-ae0ae1686ca2" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>Character swaps</strong><video src="https://github.com/user-attachments/assets/a72cf26a-7323-4377-92a2-84914cd7dbe3" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Photo cutouts</strong><video src="https://github.com/user-attachments/assets/dad4f445-775a-4b25-8dcf-9991a69f5583" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Upscaling</strong><video src="https://github.com/user-attachments/assets/2229b4e8-f2eb-4751-8c0c-89a2eb537cf9" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>Tighter edits</strong><video src="https://github.com/user-attachments/assets/6ba8c8de-843c-4325-9e2a-1877fabffac3" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Beat cuts</strong><video src="https://github.com/user-attachments/assets/0fdbea9b-2931-4f0e-8819-d2e6138eca4f" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Multicam podcasts</strong><video src="https://github.com/user-attachments/assets/1e267df2-f520-424a-b3b7-c1d88f025cd3" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>Vertical reframing</strong><video src="https://github.com/user-attachments/assets/2a7a35c9-938e-47c9-b6d8-e9529495ae26" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Stabilisation</strong><video src="https://github.com/user-attachments/assets/2a6b8232-0c8e-4da0-8598-9a3c66e3705f" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Styled captions</strong><video src="https://github.com/user-attachments/assets/482e7ea4-b036-40d2-ab8e-3802a1ed120d" controls></video></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><strong>Sound design</strong><video src="https://github.com/user-attachments/assets/fc1e8011-738e-4170-86fe-89823c2f846a" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Song length</strong><video src="https://github.com/user-attachments/assets/5aa6fa9f-c01f-4739-b364-87de81cba82f" controls></video></td>
-    <td align="center" valign="top" width="33%"><strong>Dubbing</strong><video src="https://github.com/user-attachments/assets/757b8288-803b-47bd-b5f7-e1a6db49cb7f" controls></video></td>
-  </tr>
-</table>
-
-<p align="center">
-  <a href="https://www.youtube.com/@OpenMontage?sub_confirmation=1"><strong>Subscribe to @OpenMontage on YouTube</strong></a> to see new videos as they ship — every video includes the full prompt, pipeline, tools used, and cost so you can reproduce it yourself.
-</p>
-
----
-
-## Start From A Video You Already Love
-
-Starting from a reference video is often faster than starting from a blank prompt.
-
-OpenMontage can start from a **YouTube video, Short, Reel, TikTok, or local clip** and turn it into a grounded production plan:
-
-1. **Paste a reference video**
-2. **The agent analyzes transcript, pacing, scenes, keyframes, and style**
-3. **You get 2-3 differentiated concepts, an honest tool path, cost estimates, and a sample before full production**
-
-```text
-"Here's a YouTube Short I love. Make me something like this, but about quantum computing."
-```
-
-What you get back is not "best guess prompt spaghetti." You get:
-
-- **What it keeps** from the reference: pacing, hook style, structure, tone
-- **What it changes**: topic, visual treatment, angle, narration approach
-- **What it will cost** at your target duration, before asset generation starts
-- **What it will actually look like** with your currently available tools
-
-Works with **Claude Code, Cursor, Copilot, Windsurf, Codex** — any AI coding assistant that can read files and run code.
-
----
-
-## Watch It Happen — The Backlot Living Storyboard
-
-Chat tells you what the agent *said*. **Backlot shows you what the production is actually doing** — a local board that fills itself in as the pipeline runs. Stages light up, the script lands as a screenplay page, scene cards shimmer while assets generate, and every provider decision and dollar spent is on the wall.
-
-When a production starts, the agent opens it for you automatically. No setup, no reporting — the board derives everything from the project files the pipeline already writes.
-
-<p align="center"><img src="docs/images/backlot/board-live.png" alt="Backlot live board — assets generating" width="920"></p>
-
-**The storyboard is now a real approval gate.** Asset generation pauses on a scene-by-scene contact sheet — takes, prompts, per-asset cost, quality scores — so you approve the visuals *before* the render, not after it's too late:
-
-<p align="center"><img src="docs/images/backlot/storyboard.png" alt="Backlot storyboard — filmstrip with takes and renders" width="920"></p>
-
-Creative gates hold until you answer. The board shows what's waiting and why; you reply in chat:
-
-<p align="center"><img src="docs/images/backlot/script-gate.png" alt="Backlot script gate — awaiting approval" width="920"></p>
-
-Every production on your machine, live-first, in the library:
-
-<p align="center"><img src="docs/images/backlot/library.png" alt="Backlot library" width="920"></p>
-
-```bash
-python -m backlot open                  # the library — every project on disk
-python -m backlot open <project-id>     # one production's live board
-python scripts/backlot_simulate_run.py  # no production yet? watch a simulated one live
-```
-
-And when a run is done, hit **▶ REPLAY RUN** — the whole production replays from its timestamps, scrubbable end to end. See [`backlot/README.md`](backlot/README.md) for how it works.
-
----
+The sections below cover the shared OpenMontage engine.
 
 ## Quick Start
 
@@ -280,80 +114,6 @@ VIDEO_GEN_LOCAL_MODEL=wan2.2-ti2v-5b  # or wan2.1-1.3b, wan2.1-14b, hunyuan-1.5,
 
 ---
 
-## What You Get With Zero API Keys
-
-You don't need paid API keys to make real videos. Out of the box, `make setup` gives you:
-
-| Capability | Free Tool | What It Does |
-|-----------|-----------|-------------|
-| **Narration** | Piper TTS | Free offline text-to-speech — real human-sounding narration |
-| **Open footage** | Archive.org + NASA + Wikimedia Commons | Free/open archival footage, educational media, and documentary texture |
-| **Extra stock** | Pexels + Unsplash + Pixabay | Free stock footage/images (developer keys are free to get) |
-| **Composition (React)** | Remotion | React-based rendering — spring-animated image scenes, text cards, stat cards, charts, TikTok-style word-level captions, TalkingHead |
-| **Composition (HTML/GSAP)** | HyperFrames | HTML/CSS/GSAP rendering — kinetic typography, product promos, launch reels, registry blocks, website-to-video, rigged SVG character animation |
-| **Post-production** | FFmpeg | Encoding, subtitle burn-in, audio mixing, color grading |
-| **Subtitles** | Built-in | Auto-generated captions with word-level timing |
-
-OpenMontage picks between Remotion and HyperFrames at proposal time (locked as `render_runtime`). Remotion is the default for data-driven explainers and anything using the existing React scene stack; HyperFrames is the default for motion-graphics-heavy briefs that express naturally as HTML + GSAP, including the `character-animation` pipeline's SVG/GSAP rig output. See `skills/core/hyperframes.md` for the full decision matrix.
-
-**Two free-ish paths:**
-
-- **Image-based video:** Piper narrates your script, images provide the visuals, and Remotion animates them into a polished edit.
-- **Local character animation:** SVG rigs, pose libraries, GSAP timelines, and HyperFrames render cartoon character acting to `projects/<project-name>/renders/final.mp4`.
-- **Real-footage video:** the documentary montage pipeline builds a CLIP-searchable corpus from Archive.org, NASA, Wikimedia Commons, and optional free-key sources like Pexels and Unsplash, then cuts together actual motion footage into a finished video.
-
-If you want the second one, prompt for a **documentary montage**, **tone poem**, or **stock-footage collage**, and explicitly say **use real footage only**.
-
----
-
-## Try These Prompts
-
-Copy any of these into your AI coding assistant after setup. Each one runs a full production pipeline.
-
-### Start from a reference video
-
-> "Here's a YouTube short I love. Make me something like this, but about CRISPR for high school students."
-
-> "Analyze this Reel and give me 3 original variants I could make for my own product launch."
-
-> "I like the pacing and hook in this video. Keep that energy, but turn it into a 45-second explainer about black holes."
-
-### Zero keys needed
-
-> "Make a 45-second animated explainer about why the sky is blue"
-
-> "Create a 60-second video about the history of the internet, with narration and captions"
-
-> "Make a data-driven explainer about coffee consumption around the world"
-
-### Free real-footage documentary path
-
-> "Make a 90-second documentary montage about what a city feels like at 4am. Use real footage only, no narration, elegiac tone."
-
-> "Create a 60-second Adam-Curtis-style archival collage about 1950s consumer optimism. Prefer Archive.org and Wikimedia footage."
-
-> "Cut together a dreamlike montage about coming home in the rain using real stock footage only. Music yes, narration no."
-
-### With an image/video provider configured (~$0.15–$1.50)
-
-> "Create a 30-second Ghibli-style animated video of a magical floating library in the clouds at golden hour"
-
-> "Make a 30-second anime-style animation of an underwater temple with bioluminescent coral and ancient ruins"
-
-> "Create an animated explainer about how CRISPR gene editing works, using AI-generated visuals"
-
-> "Make a product launch teaser for a fictional smart water bottle called AquaPulse"
-
-### Full setup (~$1–$3)
-
-> "Create a cinematic 30-second trailer for a sci-fi concept: humanity receives a warning from 1000 years in the future"
-
-> "Make a 90-second animated explainer about quantum computing for middle school students, with a fun narrator voice and custom soundtrack"
-
-Want more? See the full **[Prompt Gallery](PROMPT_GALLERY.md)** for tested prompts with expected costs and output examples, or run `make demo` to render zero-key demo videos instantly.
-
----
-
 ## Pipelines
 
 Each pipeline is a complete production workflow, from idea to finished video.
@@ -381,28 +141,6 @@ research -> proposal -> script -> scene_plan -> assets -> edit -> compose
 Each stage has a dedicated **director skill** — a markdown instruction file that teaches the agent exactly how to execute that stage. The agent reads the skill, uses the tools, self-reviews, checkpoints state, and asks for human approval at creative decision points.
 
 > **Web research is a first-class stage.** Before writing a single word of script, the agent searches YouTube, Reddit, Hacker News, news sites, and academic sources. It gathers data points, audience questions, trending angles, and visual references — then cites everything in a structured research brief. Your videos are grounded in real, current information, not hallucinated facts.
-
----
-
-## Why OpenMontage?
-
-Most AI video tools give you a single clip from a prompt. OpenMontage gives you an **end-to-end production pipeline** — the same structured process a real production team follows, automated by your AI agent.
-
-Most "free AI video" stacks quietly mean "animate still images." OpenMontage can do that too, but it can also build a finished video from **real footage** pulled from free/open sources, ranked semantically, edited intentionally, and rendered as a proper timeline.
-
-Edit your own talking-head footage. Generate a fully animated explainer from scratch. Cut a 2-hour podcast into a dozen social clips. Translate and dub your content into 10 languages. Build a cinematic brand teaser from stock footage and AI-generated scenes. **If a production team can make it, OpenMontage can orchestrate it.**
-
-- **10+ production pipelines** — explainers, talking heads, screen demos, cinematic trailers, animations, podcasts, localization, documentary montages, character animation, and more
-- **100+ production tools** — spanning video generation, image creation, text-to-speech, music, audio mixing, subtitles, enhancement, and analysis
-- **60+ provider integrations** — cloud APIs, local models, stock libraries, open archives, and production runtimes behind one scored selection layer
-- **700+ agent skill and production-knowledge files** — pipeline directors, creative techniques, quality checklists, and deep technology knowledge packs that teach the agent how to use every tool like an expert
-- **Reference-driven creation** — paste a video you like and the agent turns it into a grounded, differentiated production plan instead of forcing you to invent the perfect prompt from scratch
-- **Real-footage documentary creation without paid video models** — build actual edited videos from free/open motion footage and archival sources, not just Ken Burns over images
-- **Live web research built in** — before writing a single word of script, the agent runs 15-25+ web searches across YouTube, Reddit, news sites, and academic sources to ground your video in real, current data
-- **Both free/local AND cloud providers** — every capability supports open-source local alternatives alongside premium APIs. Use what you have.
-- **No vendor lock-in** — swap providers freely. The scored selector ranks every provider across 7 dimensions (task fit, output quality, control, reliability, cost efficiency, latency, continuity) and picks the best match automatically.
-- **Production-grade quality gates** — delivery promise enforcement blocks slideshow-looking renders, pre-compose validation catches broken plans before wasting GPU time, and mandatory post-render self-review (ffprobe + frame extraction + audio analysis) ensures the agent never presents garbage. Every provider choice, style decision, and fallback gets logged in an auditable decision trail.
-- **Budget governance built in** — cost estimation before execution, spend caps, per-action approval thresholds. No surprise bills.
 
 ---
 
@@ -705,47 +443,6 @@ All platform files point to the shared `AGENT_GUIDE.md` (operating guide and age
 
 ---
 
-## Contributing
-
-[Review Guide](docs/PR_REVIEW_GUIDE.md) · [Agent Guide](AGENT_GUIDE.md)
-
-OpenMontage is built to be extended. The two most common contributions:
-
-### Adding a New Tool
-
-1. Create a Python file in the appropriate `tools/` subdirectory
-2. Inherit from `BaseTool` and implement the tool contract
-3. The registry auto-discovers it — no manual registration needed
-4. Add a skill file if the tool needs usage guidance
-
-### Adding a New Pipeline
-
-1. Create a YAML manifest in `pipeline_defs/`
-2. Create stage director skills in `skills/pipelines/<your-pipeline>/`
-3. Reference existing tools — or add new ones if needed
-
-See `docs/ARCHITECTURE.md` for the full technical reference, `docs/PROVIDERS.md` for the complete provider guide (setup, pricing, free tiers), and `AGENT_GUIDE.md` for the agent contract.
-
-### Join the Community
-
-We use [GitHub Discussions](https://github.com/calesthio/OpenMontage/discussions) to share work and ideas:
-
-- **[Show and Tell](https://github.com/calesthio/OpenMontage/discussions/categories/show-and-tell)** — Share videos you've made, prompts that worked well, or creative workflows you've discovered
-- **[Ideas](https://github.com/calesthio/OpenMontage/discussions/categories/ideas)** — Suggest new pipelines, tools, style playbooks, or integrations
-- **[Q&A](https://github.com/calesthio/OpenMontage/discussions/categories/q-a)** — Ask questions about setup, pipelines, or troubleshooting
-
-Made something cool? Post it in Show and Tell — we'd love to see what you build.
-
----
-
-## Contact
-
-For updates, releases, and behind-the-scenes build notes, follow [@calesthioailabs](https://x.com/calesthioailabs).
-
-For bugs, feature requests, and workflow discussions, use [GitHub Issues](https://github.com/calesthio/OpenMontage/issues) and [GitHub Discussions](https://github.com/calesthio/OpenMontage/discussions) so everything stays visible and actionable.
-
----
-
 ## Testing
 
 ```bash
@@ -755,18 +452,6 @@ make test-contracts
 # Run all tests
 make test
 ```
-
----
-
-## Star History
-
-<a href="https://star-history.dera.page/#OpenMontageInc/OpenMontage&type=date&legend=top-left">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=OpenMontageInc/OpenMontage&type=date&theme=dark&legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=OpenMontageInc/OpenMontage&type=date&legend=top-left" />
-    <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=OpenMontageInc/OpenMontage&type=date&legend=top-left" />
-  </picture>
-</a>
 
 ---
 

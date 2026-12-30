@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      ".claude": true,
+      ".cursor": true,
+      ".windsurfrules": true,
+      "CLAUDE.md": true,
+      "COPILOT.md": true,
+      "CURSOR.md": true,
+      "backlot": true,
+      "ink-theater": true
+    }
+  }
+}

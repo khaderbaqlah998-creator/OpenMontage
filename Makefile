@@ -9,7 +9,7 @@ PIP = "$(RUN_PYTHON)" -m pip
 
 .DEFAULT_GOAL := setup
 
-.PHONY: setup install install-dev install-gpu bootstrap test test-contracts lint clean preflight demo demo-list hyperframes-doctor hyperframes-warm venv ensure-venv
+.PHONY: setup install install-dev install-gpu bootstrap test test-contracts lint clean preflight hyperframes-doctor hyperframes-warm venv ensure-venv
 
 # ---- Virtual environment ----
 
@@ -55,7 +55,7 @@ venv: ensure-venv
 # ---- One-command setup ----
 
 # pip bundles its own certifi; upgrading the application dependency is not enough.
-# Keep this out of ensure-venv so test/demo commands do not install packages.
+# Keep this out of ensure-venv so test commands do not install packages.
 bootstrap: ensure-venv
 	$(PIP) install 'pip>=26.2.2'
 
@@ -117,15 +117,6 @@ hyperframes-warm:
 	@echo "    Uses --prefer-online so npx picks up new releases since your last run."
 	npx --yes --prefer-online hyperframes --version
 	@echo "==> Cache warm complete."
-
-demo: ensure-venv
-	@echo "==> Rendering zero-key demo videos (no API keys needed)..."
-	@echo "    These use only Remotion components — animated charts, text, data viz."
-	@echo ""
-	"$(RUN_PYTHON)" render_demo.py
-
-demo-list: ensure-venv
-	"$(RUN_PYTHON)" render_demo.py --list
 
 lint: ensure-venv
 	"$(RUN_PYTHON)" -m py_compile tools/base_tool.py
